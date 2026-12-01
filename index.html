@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>reCAPTCHA Doğrulama Testi</title>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; margin-top: 80px; background-color: #f4f4f9; }
+        .form-kutusu { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 320px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #0070f3; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        #sonuc { margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="form-kutusu">
+        <h3>Giriş / Doğrulama Formu</h3>
+        <form onsubmit="dogrula(event)">
+            <input type="text" placeholder="Adınız Soyadınız" required>
+            <div class="g-recaptcha" data-sitekey="BURAYA_SITE_ANAHTARINI_YAZIN"></div>
+            <br>
+            <button type="submit">Gönder</button>
+        </form>
+        <div id="sonuc"></div>
+    </div>
+
+    <script>
+        function dogrula(e) {
+            e.preventDefault();
+            var yanit = grecaptcha.getResponse();
+            var sonucKutusu = document.getElementById("sonuc");
+            if (yanit.length === 0) {
+                sonucKutusu.style.color = "red";
+                sonucKutusu.innerText = "Lütfen robot olmadığınızı doğrulayın!";
+            } else {
+                sonucKutusu.style.color = "green";
+                sonucKutusu.innerText = "Doğrulama başarılı! Form gönderildi.";
+            }
+        }
+    </script>
+</body>
+</html>
